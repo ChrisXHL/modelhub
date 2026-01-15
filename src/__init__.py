@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AgentCompass - AI Agent Supervisor & Guide
+ModelHub - AI Agent Supervisor & Guide
 
 A multi-terminal AI monitoring assistant that supervises and guides
 other AI coding agents (like OpenCode, Cursor, etc.) to ensure

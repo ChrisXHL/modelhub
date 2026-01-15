@@ -1,4 +1,4 @@
-# AgentCompass - 开源项目上线清单
+# ModelHub - 开源项目上线清单
 
 ## ✅ 已完成的工作
 
@@ -28,7 +28,7 @@ agentcompass/
 ```
 
 ### 2. 项目名称 ✅
-**AgentCompass** - AI Agent 的指南针
+**ModelHub** - AI Agent 的指南针
 - 简洁易记
 - 有好的视觉隐喻（指南针）
 - 传达核心价值 - 为 AI Agent 提供方向和指导
@@ -84,7 +84,7 @@ cd /Users/chris/agentcompass
 # 初始化 Git
 git init
 git add .
-git commit -m "Initial commit: AgentCompass v1.0.0"
+git commit -m "Initial commit: ModelHub v1.0.0"
 
 # 添加遠程倉庫
 git remote add origin https://github.com/YOUR_USERNAME/agentcompass.git
@@ -103,7 +103,7 @@ git push -u origin main
 1. 訪問 https://github.com/YOUR_USERNAME/agentcompass/releases
 2. 點擊 "Create a new release"
 3. Tag version: v1.0.0
-4. Release title: AgentCompass v1.0.0
+4. Release title: ModelHub v1.0.0
 5. 發布
 
 ## 📝 需要更新的文件
@@ -227,7 +227,7 @@ npm run dev
 
 ## 🎉 祝賀！
 
-你的 AgentCompass 項目已經準備好開源了！這個項目具有：
+你的 ModelHub 項目已經準備好開源了！這個項目具有：
 
 - ✅ 專業的項目結構
 - ✅ 完整的文檔

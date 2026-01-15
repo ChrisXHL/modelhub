@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# AgentCompass Installation Script
-# One-command installer for AgentCompass AI Agent Supervisor
+# ModelHub Installation Script
+# One-command installer for ModelHub AI Agent Supervisor
 #
 # Usage:
 #   curl -fsSL https://agentcompass.ai/install | bash
@@ -62,10 +62,10 @@ check_prerequisites() {
 
 # Clone repository
 clone_repo() {
-    echo_step "Cloning AgentCompass repository..."
+    echo_step "Cloning ModelHub repository..."
     
     if [ -d "${INSTALL_DIR}" ]; then
-        echo_warn "AgentCompass already installed at ${INSTALL_DIR}"
+        echo_warn "ModelHub already installed at ${INSTALL_DIR}"
         read -p "Do you want to update? [y/N] " -n 1 -r
         echo
         if [[ ! $REPLY =~ ^[Yy]$ ]]; then
@@ -108,7 +108,7 @@ create_symlink() {
     # Create wrapper script
     cat > "${BIN_DIR}/agentcompass" << 'WRAPPER'
 #!/usr/bin/env bash
-# AgentCompass wrapper script
+# ModelHub wrapper script
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AGENTCOMPASS_DIR="${HOME}/.agentcompass"
@@ -140,7 +140,7 @@ configure_api_key() {
         return
     fi
     
-    echo "You need to set your DeepSeek API key to use AgentCompass."
+    echo "You need to set your DeepSeek API key to use ModelHub."
     echo "Get your API key from: https://platform.deepseek.com/"
     echo
     
@@ -150,7 +150,7 @@ configure_api_key() {
     if [ -n "$api_key" ]; then
         # Create .env file
         cat > "${INSTALL_DIR}/.env" << EOF
-# AgentCompass Environment Variables
+# ModelHub Environment Variables
 # API Keys - Set these or use environment variables
 export AGENTCOMPASS_API_KEY="$api_key"
 EOF
@@ -177,7 +177,7 @@ show_final_message() {
     echo "1. If you haven't already, set your API key:"
     echo "   source ${INSTALL_DIR}/.env"
     echo
-    echo "2. Run AgentCompass:"
+    echo "2. Run ModelHub:"
     echo "   agentcompass"
     echo
     echo "3. For help:"
@@ -194,7 +194,7 @@ main() {
     echo
     echo -e "${GREEN}╔════════════════════════════════════════════════════════════╗${NC}"
     echo -e "${GREEN}║                                                            ║${NC}"
-    echo -e "${GREEN}║   🧭  AgentCompass - AI Agent Supervisor Installer         ║${NC}"
+    echo -e "${GREEN}║   🧭  ModelHub - AI Agent Supervisor Installer         ║${NC}"
     echo -e "${GREEN}║                                                            ║${NC}"
     echo -e "${GREEN}║   The intelligent guide for your AI coding assistant       ║${NC}"
     echo -e "${GREEN}║                                                            ║${NC}"

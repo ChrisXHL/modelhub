@@ -1,6 +1,6 @@
 ---
 title: Quick Start
-description: Get started with AgentCompass in 5 minutes
+description: Get started with ModelHub in 5 minutes
 sidebar:
   order: 1
 ---
@@ -9,7 +9,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 ## Prerequisites
 
-Before installing AgentCompass, make sure you have:
+Before installing ModelHub, make sure you have:
 
 - **Python 3.9+** - Check with `python3 --version`
 - **Git** - For cloning the repository
@@ -17,7 +17,7 @@ Before installing AgentCompass, make sure you have:
 
 <Steps>
 
-1.  ### Install AgentCompass
+1.  ### Install ModelHub
 
     **One-command installation:**
     ```bash
@@ -33,7 +33,7 @@ Before installing AgentCompass, make sure you have:
 
 2.  ### Configure Your API Key
 
-    AgentCompass uses DeepSeek by default. Get your API key from [platform.deepseek.com](https://platform.deepseek.com/).
+    ModelHub uses DeepSeek by default. Get your API key from [platform.deepseek.com](https://platform.deepseek.com/).
 
     **Option 1: Environment variable (recommended)**
     ```bash
@@ -47,7 +47,7 @@ Before installing AgentCompass, make sure you have:
         api_key: "sk-your-api-key-here"
     ```
 
-3.  ### Run AgentCompass
+3.  ### Run ModelHub
 
     **Auto-detect terminal:**
     ```bash
@@ -64,7 +64,7 @@ Before installing AgentCompass, make sure you have:
     When prompted, enter your project goal:
 
     ```
-    🧭 AgentCompass - AI Agent Supervisor
+    🧭 ModelHub - AI Agent Supervisor
 
     Select operating mode:
     1. 🧠 Guidance Mode (Advice only, no code)
@@ -79,10 +79,10 @@ Before installing AgentCompass, make sure you have:
 
 ## 🎯 What Happens Next?
 
-1. AgentCompass starts monitoring your terminal
-2. Split your terminal pane (left for your AI agent, right for AgentCompass)
+1. ModelHub starts monitoring your terminal
+2. Split your terminal pane (left for your AI agent, right for ModelHub)
 3. Run your AI agent (OpenCode, Cursor, etc.) in the left pane
-4. AgentCompass will provide guidance based on your goal
+4. ModelHub will provide guidance based on your goal
 
 ## 🔧 Troubleshooting
 

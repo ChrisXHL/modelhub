@@ -1,8 +1,8 @@
-# AgentCompass - AI Agent Supervisor & Guide
+# ModelHub - AI Agent Supervisor & Guide
 
 <div align="center">
 
-![AgentCompass Logo](docs/assets/logo.svg)
+![ModelHub Logo](docs/assets/logo.svg)
 
 **The intelligent AI agent supervisor that guides your coding assistants to success.**
 
@@ -14,9 +14,9 @@
 
 ---
 
-## ✨ What is AgentCompass?
+## ✨ What is ModelHub?
 
-AgentCompass is an **intelligent AI agent supervisor** that monitors and guides other AI coding assistants (like OpenCode, Cursor, Claude Code, etc.) to ensure high-quality, goal-oriented development.
+ModelHub is an **intelligent AI agent supervisor** that monitors and guides other AI coding assistants (like OpenCode, Cursor, Claude Code, etc.) to ensure high-quality, goal-oriented development.
 
 Think of it as a **senior engineer looking over the shoulder** of your AI coding assistant, providing:
 - 🎯 **Goal-oriented supervision** - Ensures every action aligns with your project objectives
@@ -43,7 +43,7 @@ cd agentcompass
 # Install dependencies
 pip install -r requirements.txt
 
-# Run AgentCompass
+# Run ModelHub
 python -m agentcompass.main
 ```
 
@@ -52,7 +52,7 @@ python -m agentcompass.main
 Edit `config.yaml`:
 
 ```yaml
-# AgentCompass Configuration
+# ModelHub Configuration
 # Get your API key from https://platform.deepseek.com/
 
 api_key: "your-api-key-here"
@@ -66,10 +66,10 @@ base_url: "https://api.deepseek.com"
 ## 🎯 Features
 
 ### 🎯 Goal-Oriented Supervision
-Set your project goal once, and AgentCompass ensures every AI action stays on track.
+Set your project goal once, and ModelHub ensures every AI action stays on track.
 
 ### 🧠 Contextual Memory
-AgentCompass remembers previous conversations, preventing repetitive advice and maintaining logical continuity.
+ModelHub remembers previous conversations, preventing repetitive advice and maintaining logical continuity.
 
 ### ⚡ Dual Operating Modes
 
@@ -136,7 +136,7 @@ client = DeepSeekClient(config_path="config.yaml")
 input_ui = ModernInput()
 
 goal, mode = input_ui.get_user_input()
-print(f"Starting AgentCompass in {mode} mode for: {goal}")
+print(f"Starting ModelHub in {mode} mode for: {goal}")
 ```
 
 ## 🤝 Contributing
@@ -157,13 +157,13 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - [OpenCode](https://opencode.ai) - Inspiration for the project structure
 - [DeepSeek](https://deepseek.com) - For the excellent API
-- All contributors and users of AgentCompass
+- All contributors and users of ModelHub
 
 ---
 
 <div align="center">
 
-**Made with ❤️ by the AgentCompass Team**
+**Made with ❤️ by the ModelHub Team**
 
 [Website](https://agentcompass.ai) | [GitHub](https://github.com/yourusername/agentcompass) | [Documentation](https://docs.agentcompass.ai)
 

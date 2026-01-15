@@ -39,11 +39,11 @@ class ModernInput:
             return 80
     
     def print_header(self):
-        """Print AgentCompass header."""
+        """Print ModelHub header."""
         c = COLORS
         
         print(f"\n{c['blue']}{'='*60}{c['reset']}")
-        print(f"{c['blue']}🧭 AgentCompass{c['reset']} - AI Agent Supervisor")
+        print(f"{c['blue']}🧭 ModelHub{c['reset']} - AI Agent Supervisor")
         print(f"{c['dim']}The intelligent guide for your AI coding assistant{c['reset']}")
         print(f"{c['blue']}{'='*60}{c['reset']}\n")
     

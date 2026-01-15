@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Unified LLM Client for AgentCompass
+Unified LLM Client for ModelHub
 Supports multiple providers: OpenAI, DeepSeek, Anthropic, Google, and more.
 """
 import os

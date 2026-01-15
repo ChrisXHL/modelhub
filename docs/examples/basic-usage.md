@@ -1,6 +1,6 @@
 ---
 title: Basic Usage
-description: Learn the basic usage patterns of AgentCompass
+description: Learn the basic usage patterns of ModelHub
 sidebar:
   order: 1
 ---

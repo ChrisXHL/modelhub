@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Unified LLM Client for AgentCompass
+Unified LLM Client for ModelHub
 Supports multiple providers: OpenAI, DeepSeek, Anthropic, Google, and more.
 """
 import os
@@ -24,6 +24,7 @@ except ImportError:
 
 class Provider(Enum):
     """Supported LLM providers."""
+    # International Providers
     OPENAI = "openai"
     DEEPSEEK = "deepseek"
     ANTHROPIC = "anthropic"
@@ -33,6 +34,18 @@ class Provider(Enum):
     BEDROCK = "bedrock"
     OLLAMA = "ollama"
     LOCAL = "local"
+    
+    # Chinese Providers
+    ZHIPU = "zhipu"           # 智谱AI (ChatGLM/GLM)
+    MOONSHOT = "moonshot"     # 月之暗面 (Kimi)
+    ALIBABA = "alibaba"       # 阿里 (Qwen/通义千问)
+    BAIDU = "baidu"           # 百度 (ERNIE/文心一言)
+    TENCENT = "tencent"       # 腾讯 (Hunyuan/混元)
+    MINIMAX = "minimax"       # MiniMax (ABAB)
+    LINGYI = "lingyi"         # 零一万物 (Yi)
+    SKYWORK = "skywork"       # 天工AI (Skywork)
+    BYTEDANCE = "doubao"      # 字节跳动 (豆包/Doubao)
+    STEPHEN = "stephen"       # 阶跃星辰 (Step into)
 
 
 @dataclass
@@ -219,6 +232,217 @@ class UnifiedClient:
             model="amazon.titan-text-premier-v1:0",
             api_key_env="AWS_ACCESS_KEY_ID",
             base_url=""
+        ),
+        
+        # ===== Chinese Providers =====
+        
+        # 智谱AI (ZhipuAI / ChatGLM / GLM)
+        "glm-4-plus": ModelConfig(
+            name="glm-4-plus",
+            provider=Provider.ZHIPU,
+            model="glm-4-plus",
+            api_key_env="ZHIPU_API_KEY",
+            base_url="https://open.bigmodel.cn/api/paas/v4"
+        ),
+        "glm-4v": ModelConfig(
+            name="glm-4v",
+            provider=Provider.ZHIPU,
+            model="glm-4v",
+            api_key_env="ZHIPU_API_KEY",
+            base_url="https://open.bigmodel.cn/api/paas/v4"
+        ),
+        "chatglm-4": ModelConfig(
+            name="chatglm-4",
+            provider=Provider.ZHIPU,
+            model="chatglm-4",
+            api_key_env="ZHIPU_API_KEY",
+            base_url="https://open.bigmodel.cn/api/paas/v4"
+        ),
+        "glm-4-alltools": ModelConfig(
+            name="glm-4-alltools",
+            provider=Provider.ZHIPU,
+            model="glm-4-alltools",
+            api_key_env="ZHIPU_API_KEY",
+            base_url="https://open.bigmodel.cn/api/paas/v4"
+        ),
+        
+        # 月之暗面 (Moonshot AI / Kimi)
+        "moonshot-v1-8k": ModelConfig(
+            name="moonshot-v1-8k",
+            provider=Provider.MOONSHOT,
+            model="moonshot-v1-8k",
+            api_key_env="MOONSHOT_API_KEY",
+            base_url="https://api.moonshot.cn/v1"
+        ),
+        "moonshot-v1-32k": ModelConfig(
+            name="moonshot-v1-32k",
+            provider=Provider.MOONSHOT,
+            model="moonshot-v1-32k",
+            api_key_env="MOONSHOT_API_KEY",
+            base_url="https://api.moonshot.cn/v1"
+        ),
+        "moonshot-v1-128k": ModelConfig(
+            name="moonshot-v1-128k",
+            provider=Provider.MOONSHOT,
+            model="moonshot-v1-128k",
+            api_key_env="MOONSHOT_API_KEY",
+            base_url="https://api.moonshot.cn/v1"
+        ),
+        
+        # 阿里 (Qwen / 通义千问)
+        "qwen-max": ModelConfig(
+            name="qwen-max",
+            provider=Provider.ALIBABA,
+            model="qwen-max",
+            api_key_env="ALIBABA_API_KEY",
+            base_url="https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation"
+        ),
+        "qwen-plus": ModelConfig(
+            name="qwen-plus",
+            provider=Provider.ALIBABA,
+            model="qwen-plus",
+            api_key_env="ALIBABA_API_KEY",
+            base_url="https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation"
+        ),
+        "qwen-turbo": ModelConfig(
+            name="qwen-turbo",
+            provider=Provider.ALIBABA,
+            model="qwen-turbo",
+            api_key_env="ALIBABA_API_KEY",
+            base_url="https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation"
+        ),
+        "qwen2-5-max": ModelConfig(
+            name="qwen2-5-max",
+            provider=Provider.ALIBABA,
+            model="qwen2.5-max",
+            api_key_env="ALIBABA_API_KEY",
+            base_url="https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation"
+        ),
+        
+        # 百度 (ERNIE Bot / 文心一言)
+        "ernie-bot-4-5": ModelConfig(
+            name="ernie-bot-4-5",
+            provider=Provider.BAIDU,
+            model="ernie-bot-4-5",
+            api_key_env="BAIDU_API_KEY",
+            base_url="https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat"
+        ),
+        "ernie-bot-pro": ModelConfig(
+            name="ernie-bot-pro",
+            provider=Provider.BAIDU,
+            model="ernie-bot-pro",
+            api_key_env="BAIDU_API_KEY",
+            base_url="https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat"
+        ),
+        "ernie-4-5-turbo": ModelConfig(
+            name="ernie-4-5-turbo",
+            provider=Provider.BAIDU,
+            model="ernie-4-5-turbo-8k",
+            api_key_env="BAIDU_API_KEY",
+            base_url="https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat"
+        ),
+        
+        # 腾讯 (Hunyuan / 混元)
+        "hunyuan-a": ModelConfig(
+            name="hunyuan-a",
+            provider=Provider.TENCENT,
+            model="hunyuan-a",
+            api_key_env="TENCENT_API_KEY",
+            base_url="https://hunyuan.cloud.tencent.com/api"
+        ),
+        "hunyuan-vision": ModelConfig(
+            name="hunyuan-vision",
+            provider=Provider.TENCENT,
+            model="hunyuan-vision",
+            api_key_env="TENCENT_API_KEY",
+            base_url="https://hunyuan.cloud.tencent.com/api"
+        ),
+        
+        # MiniMax (ABAB)
+        "abab-6-5-chat": ModelConfig(
+            name="abab-6-5-chat",
+            provider=Provider.MINIMAX,
+            model="abab-6.5-chat",
+            api_key_env="MINIMAX_API_KEY",
+            base_url="https://api.minimax.chat/v1"
+        ),
+        "abab-6-5s-chat": ModelConfig(
+            name="abab-6-5s-chat",
+            provider=Provider.MINIMAX,
+            model="abab-6.5s-chat",
+            api_key_env="MINIMAX_API_KEY",
+            base_url="https://api.minimax.chat/v1"
+        ),
+        "abab-5-5-chat": ModelConfig(
+            name="abab-5-5-chat",
+            provider=Provider.MINIMAX,
+            model="abab-5.5-chat",
+            api_key_env="MINIMAX_API_KEY",
+            base_url="https://api.minimax.chat/v1"
+        ),
+        
+        # 零一万物 (Yi)
+        "yi-34b-chat": ModelConfig(
+            name="yi-34b-chat",
+            provider=Provider.LINGYI,
+            model="yi-34b-chat",
+            api_key_env="LINGYI_API_KEY",
+            base_url="https://api.lingyiwanwu.com/v1"
+        ),
+        "yi-vl": ModelConfig(
+            name="yi-vl",
+            provider=Provider.LINGYI,
+            model="yi-vl",
+            api_key_env="LINGYI_API_KEY",
+            base_url="https://api.lingyiwanwu.com/v1"
+        ),
+        "yi-34b": ModelConfig(
+            name="yi-34b",
+            provider=Provider.LINGYI,
+            model="yi-34b",
+            api_key_env="LINGYI_API_KEY",
+            base_url="https://api.lingyiwanwu.com/v1"
+        ),
+        
+        # 天工AI (Skywork)
+        "skywork-mo": ModelConfig(
+            name="skywork-mo",
+            provider=Provider.SKYWORK,
+            model="skywork-mo",
+            api_key_env="SKYWORK_API_KEY",
+            base_url="https://api.tiangong.cn/v1"
+        ),
+        "skywork-13b": ModelConfig(
+            name="skywork-13b",
+            provider=Provider.SKYWORK,
+            model="skywork-13b-chat",
+            api_key_env="SKYWORK_API_KEY",
+            base_url="https://api.tiangong.cn/v1"
+        ),
+        
+        # 字节跳动 (Doubao / 豆包)
+        "doubao-pro-32k": ModelConfig(
+            name="doubao-pro-32k",
+            provider=Provider.BYTEDANCE,
+            model="Doubao-pro-32k",
+            api_key_env="BYTEDANCE_API_KEY",
+            base_url="https://ark.cn-beijing.volces.com/api/v3"
+        ),
+        "doubao-pro-4k": ModelConfig(
+            name="doubao-pro-4k",
+            provider=Provider.BYTEDANCE,
+            model="Doubao-pro-4k",
+            api_key_env="BYTEDANCE_API_KEY",
+            base_url="https://ark.cn-beijing.volces.com/api/v3"
+        ),
+        
+        # 阶跃星辰 (Step into)
+        "step-1-vision": ModelConfig(
+            name="step-1-vision",
+            provider=Provider.STEPHEN,
+            model="step-1-vision",
+            api_key_env="STEPHEN_API_KEY",
+            base_url="https://api.stepfun.com/v1"
         ),
     }
     

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AgentCompass - Main Entry Point
+ModelHub - Main Entry Point
 
 Multi-terminal AI monitoring assistant that supervises and guides
 other AI coding agents (like OpenCode, Cursor, etc.)
@@ -167,7 +167,7 @@ async def main_tmux():
     
     client = UnifiedClient("config.yaml")
     
-    print("AgentCompass Monitor Started (tmux mode).")
+    print("ModelHub Monitor Started (tmux mode).")
     print(f"Mode: {user_mode}")
     print("Press Ctrl+C to stop.")
     
@@ -185,7 +185,7 @@ async def main_windows():
     
     client = UnifiedClient("config.yaml")
     
-    print("AgentCompass Monitor Started (Windows mode).")
+    print("ModelHub Monitor Started (Windows mode).")
     print(f"Mode: {user_mode}")
     print("Press Ctrl+C to stop.")
     
@@ -195,7 +195,7 @@ async def main_windows():
 def main():
     """Auto-detect terminal and launch."""
     parser = argparse.ArgumentParser(
-        description="AgentCompass - AI Agent Supervisor",
+        description="ModelHub - AI Agent Supervisor",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -221,7 +221,7 @@ Examples:
     args = parser.parse_args()
     
     # Show banner
-    print("🧭 AgentCompass - AI Agent Supervisor")
+    print("🧭 ModelHub - AI Agent Supervisor")
     print("=" * 50)
     
     if args.terminal == 'auto' or args.terminal == 'iterm2':

@@ -1,6 +1,6 @@
-# Contributing to AgentCompass
+# Contributing to ModelHub
 
-Thank you for your interest in contributing to AgentCompass! This document provides guidelines and instructions for contributing.
+Thank you for your interest in contributing to ModelHub! This document provides guidelines and instructions for contributing.
 
 ## 🤝 Ways to Contribute
 
@@ -153,4 +153,4 @@ This project follows the [Contributor Covenant](https://www.contributor-covenant
 
 ---
 
-**Thank you for contributing to AgentCompass!** 🧭
+**Thank you for contributing to ModelHub!** 🧭

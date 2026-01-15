@@ -4,7 +4,7 @@ This file provides guidance to Claude Code and other AI assistants when working 
 
 ## Project Overview
 
-AgentCompass is an AI Agent Supervisor that monitors and guides other AI coding assistants (like OpenCode, Cursor, Claude Code). Think of it as a senior engineer looking over the shoulder of your AI coding assistant.
+ModelHub is an AI Agent Supervisor that monitors and guides other AI coding assistants (like OpenCode, Cursor, Claude Code). Think of it as a senior engineer looking over the shoulder of your AI coding assistant.
 
 ## Key Features
 

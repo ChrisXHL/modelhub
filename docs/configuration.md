@@ -1,18 +1,18 @@
 ---
 title: Configuration Guide
-description: Configure AgentCompass for your needs
+description: Configure ModelHub for your needs
 sidebar:
   order: 2
 ---
 
-AgentCompass is configured via `config.yaml` file. You can also use environment variables for sensitive data.
+ModelHub is configured via `config.yaml` file. You can also use environment variables for sensitive data.
 
 ## 📁 Configuration File
 
-Create or edit `config.yaml` in the AgentCompass directory:
+Create or edit `config.yaml` in the ModelHub directory:
 
 ```yaml
-# AgentCompass Configuration
+# ModelHub Configuration
 # https://docs.agentcompass.ai/configuration
 
 # Default provider and model

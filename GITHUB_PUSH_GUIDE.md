@@ -1,9 +1,9 @@
-# GitHub 推送指南 - AgentCompass
+# GitHub 推送指南 - ModelHub
 
 ## ✅ 验证完成清单
 
 ### 项目名称验证
-- [x] 已从 "autoai_上线版" 改为 "AgentCompass"
+- [x] 已从 "autoai_上线版" 改为 "ModelHub"
 - [x] 项目名称在所有配置文件中统一
 - [x] Logo 和品牌标识已创建
 
@@ -42,7 +42,7 @@
 
 1. 访问 https://github.com/new
 2. **Repository name**: `agentcompass`
-3. **Description**: `AgentCompass - The intelligent AI agent supervisor that guides your coding assistants to success`
+3. **Description**: `ModelHub - The intelligent AI agent supervisor that guides your coding assistants to success`
 4. **Visibility**: 选择 **Private** (私有) 或 **Public** (公开)
 5. **不要**勾选 "Add a README file"
 6. 点击 "Create repository"
@@ -74,11 +74,11 @@ git push -u origin main
 1. 访问 https://github.com/YOUR_USERNAME/agentcompass/releases
 2. 点击 "Create a new release"
 3. **Tag version**: `v1.0.0`
-4. **Release title**: `AgentCompass v1.0.0`
+4. **Release title**: `ModelHub v1.0.0`
 5. **Description**: 复制以下内容：
 
 ```markdown
-## 🎉 AgentCompass v1.0.0 - Initial Release
+## 🎉 ModelHub v1.0.0 - Initial Release
 
 The intelligent AI agent supervisor that guides your coding assistants to success.
 
@@ -178,4 +178,4 @@ curl -fsSL https://agentcompass.ai/install | bash
 
 ---
 
-**完成以上所有步骤后，你的 AgentCompass 项目就正式上线了！** 🎉
+**完成以上所有步骤后，你的 ModelHub 项目就正式上线了！** 🎉

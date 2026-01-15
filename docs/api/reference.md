@@ -1,6 +1,6 @@
 ---
 title: API Reference
-description: Complete API reference for AgentCompass
+description: Complete API reference for ModelHub
 sidebar:
   order: 3
 ---
