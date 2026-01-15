@@ -45,7 +45,7 @@ class Provider(Enum):
     LINGYI = "lingyi"         # 零一万物 (Yi)
     SKYWORK = "skywork"       # 天工AI (Skywork)
     BYTEDANCE = "doubao"      # 字节跳动 (豆包/Doubao)
-    STEPHEN = "stephen"       # 阶跃星辰 (Step into)
+    STEPFUN = "stepfun"       # 阶跃星辰 (Step into)
 
 
 @dataclass
@@ -439,9 +439,9 @@ class UnifiedClient:
         # 阶跃星辰 (Step into)
         "step-1-vision": ModelConfig(
             name="step-1-vision",
-            provider=Provider.STEPHEN,
+            provider=Provider.STEPFUN,
             model="step-1-vision",
-            api_key_env="STEPHEN_API_KEY",
+            api_key_env="STEPFUN_API_KEY",
             base_url="https://api.stepfun.com/v1"
         ),
     }
@@ -503,6 +503,11 @@ class UnifiedClient:
             
         if provider == Provider.OPENAI or provider == Provider.DEEPSEEK:
             # DeepSeek uses OpenAI-compatible API
+            if not OpenAIClient:
+                raise ImportError(
+                    "OpenAI SDK not installed. Run: pip install openai"
+                )
+            
             model_config = self.DEFAULT_MODELS.get(
                 self.config.get("default_model", "deepseek-chat"),
                 self.DEFAULT_MODELS["deepseek-chat"]
@@ -551,9 +556,31 @@ class UnifiedClient:
             
         Returns:
             The model's response text
+            
+        Raises:
+            ValueError: If provider or model is not configured properly
         """
-        provider = provider or self.config.get("default_provider", "deepseek")
-        model = model or self.config.get("default_model", "deepseek-chat")
+        # Get provider from args or config with fallback
+        provider = provider or self.config.get("default_provider")
+        if not provider:
+            raise ValueError(
+                "No default provider configured. "
+                "Set 'default_provider' in config.yaml or pass 'provider' argument."
+            )
+        
+        # Get model from args or config with fallback
+        model = model or self.config.get("default_model")
+        if not model:
+            # Try to get a default model for this provider
+            default_models = [m for m in self.DEFAULT_MODELS 
+                             if self.DEFAULT_MODELS[m].provider.value == provider]
+            if default_models:
+                model = default_models[0]
+            else:
+                raise ValueError(
+                    f"No default model for provider '{provider}'. "
+                    f"Available models: {list(self.DEFAULT_MODELS.keys())}"
+                )
         
         # Resolve provider enum
         try:
