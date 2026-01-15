@@ -1,0 +1,173 @@
+/* AgentCompass Docs Custom Styles */
+
+:root {
+  --sl-color-accent-high: #3B82F6;
+  --sl-color-accent-low: #1E40AF;
+  --sl-color-accent: #2563EB;
+}
+
+/* Hero section enhancements */
+.hero {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero .tagline {
+  font-size: 1.25rem;
+  color: var(--sl-color-gray-3);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+/* Feature cards */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.features-grid .card {
+  background: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.features-grid .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.features-grid .card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Stats section */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--sl-color-gray-5);
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--sl-color-accent);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--sl-color-gray-4);
+}
+
+/* Quick start steps */
+.steps {
+  counter-reset: step;
+}
+
+.steps > div {
+  counter-increment: step;
+  padding-left: 3rem;
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.steps > div::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  background: var(--sl-color-accent);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* Code block enhancements */
+.expressive-code .frame {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.expressive-code .frame pre {
+  padding: 1.25rem;
+}
+
+/* Navigation enhancements */
+.sidebar-content {
+  padding: 1rem 0;
+}
+
+.sidebar-content a {
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.2s;
+}
+
+.sidebar-content a:hover {
+  background-color: var(--sl-color-gray-5);
+}
+
+/* Search box */
+.search {
+  margin-bottom: 1rem;
+}
+
+.search input {
+  background: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  color: var(--sl-color-gray-2);
+}
+
+.search input::placeholder {
+  color: var(--sl-color-gray-4);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .stats {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}

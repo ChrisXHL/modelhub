@@ -1,0 +1,40 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#gradient)" opacity="0.1"/>
+  
+  <!-- Compass outer ring -->
+  <circle cx="100" cy="100" r="85" stroke="url(#gradient)" stroke-width="4" fill="none"/>
+  
+  <!-- Compass inner ring -->
+  <circle cx="100" cy="100" r="60" stroke="url(#gradient)" stroke-width="2" fill="none" opacity="0.5"/>
+  
+  <!-- North pointer (main) -->
+  <path d="M100 35 L115 100 L100 85 L85 100 Z" fill="url(#gradient)"/>
+  <circle cx="100" cy="100" r="8" fill="url(#gradient)"/>
+  
+  <!-- East pointer -->
+  <path d="M165 100 L100 115 L115 100 L100 85 Z" fill="#64748B" opacity="0.3"/>
+  
+  <!-- South pointer -->
+  <path d="M100 165 L115 100 L100 115 L85 100 Z" fill="#64748B" opacity="0.3"/>
+  
+  <!-- West pointer -->
+  <path d="M35 100 L100 85 L85 100 L100 115 Z" fill="#64748B" opacity="0.3"/>
+  
+  <!-- N label -->
+  <text x="100" y="28" text-anchor="middle" fill="url(#gradient)" font-family="Arial, sans-serif" font-size="14" font-weight="bold">N</text>
+  
+  <!-- Gradient definition -->
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6"/>
+      <stop offset="100%" style="stop-color:#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Decorative dots -->
+  <circle cx="100" cy="50" r="3" fill="#3B82F6" opacity="0.6"/>
+  <circle cx="150" cy="100" r="3" fill="#3B82F6" opacity="0.6"/>
+  <circle cx="100" cy="150" r="3" fill="#3B82F6" opacity="0.6"/>
+  <circle cx="50" cy="100" r="3" fill="#3B82F6" opacity="0.6"/>
+</svg>

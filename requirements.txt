@@ -1,0 +1,25 @@
+# Essential dependencies
+openai>=1.0.0
+pydantic>=2.0.0
+pyyaml>=6.0
+
+# Terminal support
+iterm2>=1.0.0  # macOS only
+libtmux>=0.30.0  # Cross-platform tmux support
+pyautogui>=0.9.54  # Windows input support
+
+# Utilities
+rich>=13.0.0
+questionary>=2.0.0
+async-timeout>=4.0.0
+
+# Testing
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.0.0
+
+# Development
+black>=23.0.0
+isort>=5.12.0
+flake8>=6.0.0
+mypy>=1.0.0
