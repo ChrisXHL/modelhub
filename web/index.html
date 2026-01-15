@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModelHub - Unified LLM Client</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Provider List */
+        .provider-section h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .provider-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .provider-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .provider-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .provider-item.active {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+        }
+
+        .provider-item .status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-secondary);
+            margin-left: auto;
+        }
+
+        .provider-item .status.configured {
+            background: var(--success);
+        }
+
+        .provider-item .status.warning {
+            background: var(--warning);
+        }
+
+        .provider-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Chat Area */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 12px;
+            max-width: 85%;
+        }
+
+        .chat-message.user {
+            flex-direction: row-reverse;
+            margin-left: auto;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .chat-message.assistant .message-avatar {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+        }
+
+        .chat-message.user .message-avatar {
+            background: var(--bg-hover);
+        }
+
+        .message-content {
+            background: var(--bg-card);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .chat-message.user .message-content {
+            background: var(--primary);
+        }
+
+        .message-meta {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Chat Input */
+        .chat-input-container {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-card);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: var(--text-primary);
+            font-size: 14px;
+            resize: none;
+            min-height: 52px;
+            max-height: 150px;
+            font-family: inherit;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .chat-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .send-button {
+            width: 52px;
+            height: 52px;
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .send-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            background: var(--bg-card);
+            border-left: 1px solid var(--border);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .panel-section {
+            margin-bottom: 24px;
+        }
+
+        .panel-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .config-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .form-group input, .form-group select {
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .api-key-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background: var(--bg-hover);
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.configured { background: var(--success); }
+        .status-dot.missing { background: var(--error); }
+
+        /* Model Info */
+        .model-info {
+            background: var(--bg-hover);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .model-name {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .model-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .stat-item span {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Evaluation Tools */
+        .eval-tool {
+            background: var(--bg-hover);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 8px;
+        }
+
+        .eval-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .eval-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+
+        /* Bulk Actions */
+        .bulk-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .bulk-btn {
+            flex: 1;
+            padding: 8px 12px;
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .bulk-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Loading States */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            width: fit-content;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar, .settings-panel {
+                display: none;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--error); }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🤖</div>
+                <span class="logo-text">ModelHub</span>
+            </div>
+
+            <div class="provider-section">
+                <h3>🌍 International (8)</h3>
+                <div class="provider-list" id="intl-providers"></div>
+            </div>
+
+            <div class="provider-section">
+                <h3>🇨🇳 Chinese (10)</h3>
+                <div class="provider-list" id="cn-providers"></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="chat-container" id="chat-container">
+                <div class="chat-message assistant">
+                    <div class="message-avatar">🤖</div>
+                    <div>
+                        <div class="message-content">
+                            👋 Welcome to ModelHub! I'm your unified AI assistant powered by 19+ LLM providers worldwide.<br><br>
+                            <strong>Quick Start:</strong><br>
+                            1. Select a provider from the sidebar<br>
+                            2. Configure your API key in the right panel<br>
+                            3. Start chatting!<br><br>
+                            💡 Try different providers to compare responses and find the best fit for your needs.
+                        </div>
+                        <div class="message-meta">
+                            <span>ModelHub v1.0</span>
+                            <span>19 providers available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <textarea class="chat-input" id="chat-input" placeholder="Type your message... (Shift+Enter for new line)" rows="1"></textarea>
+                    <button class="send-button" id="send-btn" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Panel -->
+        <aside class="settings-panel">
+            <div class="panel-section">
+                <h3>⚙️ Provider Configuration</h3>
+                <div class="api-key-status" id="provider-status">
+                    <div class="status-dot missing"></div>
+                    <span id="status-text">Select a provider</span>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>🔑 API Key</h3>
+                <div class="config-form">
+                    <div class="form-group">
+                        <label>API Key</label>
+                        <input type="password" id="api-key-input" placeholder="sk-...">
+                    </div>
+                    <button class="bulk-btn" onclick="saveApiKey()">Save Key</button>
+                    <div class="bulk-actions">
+                        <button class="bulk-btn" onclick="exportKeys()">Export All</button>
+                        <button class="bulk-btn" onclick="importKeys()">Import All</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>📊 Model Info</h3>
+                <div class="model-info" id="model-info">
+                    <div class="model-name" id="selected-model">deepseek-chat</div>
+                    <div class="model-stats">
+                        <div class="stat-item">Provider: <span id="stat-provider">DeepSeek</span></div>
+                        <div class="stat-item">Context: <span id="stat-context">64K</span></div>
+                        <div class="stat-item">Max Output: <span id="stat-max-tokens">4096</span></div>
+                        <div class="stat-item">Temperature: <span id="stat-temp">0.7</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>📈 Response Evaluation</h3>
+                <div class="eval-tool">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Response Quality</div>
+                    <div class="eval-bar"><div class="eval-fill" id="quality-bar" style="width: 0%"></div></div>
+                </div>
+                <div class="eval-tool">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Response Speed</div>
+                    <div class="eval-bar"><div class="eval-fill" id="speed-bar" style="width: 0%"></div></div>
+                </div>
+                <div class="eval-tool">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Token Usage</div>
+                    <div class="eval-bar"><div class="eval-fill" id="token-bar" style="width: 0%"></div></div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>🔧 Settings</h3>
+                <div class="config-form">
+                    <div class="form-group">
+                        <label>Temperature</label>
+                        <select id="temp-select" onchange="updateSettings()">
+                            <option value="0.2">Precise (0.2)</option>
+                            <option value="0.7" selected>Balanced (0.7)</option>
+                            <option value="1.0">Creative (1.0)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Max Tokens</label>
+                        <select id="max-tokens-select" onchange="updateSettings()">
+                            <option value="1024">1024</option>
+                            <option value="2048" selected>2048</option>
+                            <option value="4096">4096</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Provider Data
+        const providers = {
+            // International
+            deepseek: { name: 'DeepSeek', icon: '🔍', color: '#6366f1', models: ['deepseek-chat', 'deepseek-reasoner'], region: 'Global', configured: false },
+            openai: { name: 'OpenAI', icon: '🟢', color: '#10a37f', models: ['gpt-4o', 'gpt-4-turbo', 'gpt-3.5-turbo'], region: 'Global', configured: false },
+            anthropic: { name: 'Anthropic', icon: '🟠', color: '#d97706', models: ['claude-3-5-sonnet', 'claude-3-opus', 'claude-3-haiku'], region: 'Global', configured: false },
+            google: { name: 'Google', icon: '🔵', color: '#4285f4', models: ['gemini-pro', 'gemini-1.5-pro', 'gemini-ultra'], region: 'Global', configured: false },
+            cohere: { name: 'Cohere', icon: '⚫', color: '#1a1a1a', models: ['command-r', 'command-r-plus'], region: 'Global', configured: false },
+            azure: { name: 'Azure OpenAI', icon: '🔷', color: '#0078d4', models: ['azure-gpt-4o', 'azure-gpt-4-turbo'], region: 'Global', configured: false },
+            bedrock: { name: 'AWS Bedrock', icon: '🟤', color: '#ff9900', models: ['bedrock-claude-35', 'bedrock-claude-3-opus'], region: 'Global', configured: false },
+            ollama: { name: 'Ollama', icon: '🦙', color: '#ff6b35', models: ['llama3', 'mistral', 'qwen2'], region: 'Local', configured: false },
+
+            // Chinese
+            zhipu: { name: '智谱AI (ChatGLM)', icon: '🟣', color: '#7c3aed', models: ['glm-4-plus', 'glm-4v', 'chatglm-4'], region: '北京', configured: false },
+            moonshot: { name: '月之暗面 (Kimi)', icon: '🌙', color: '#6366f1', models: ['moonshot-v1-8k', 'moonshot-v1-32k', 'moonshot-v1-128k'], region: '北京', configured: false },
+            alibaba: { name: '阿里 (Qwen)', icon: '🟡', color: '#f59e0b', models: ['qwen-max', 'qwen-plus', 'qwen-turbo'], region: '杭州', configured: false },
+            baidu: { name: '百度 (ERNIE)', icon: '🔴', color: '#2932e1', models: ['ernie-bot-4-5', 'ernie-bot-pro', 'ernie-4-5-turbo'], region: '北京', configured: false },
+            tencent: { name: '腾讯 (Hunyuan)', icon: '🟣', color: '#12b7f5', models: ['hunyuan-a', 'hunyuan-vision'], region: '深圳', configured: false },
+            minimax: { name: 'MiniMax', icon: '🟢', color: '#22c55e', models: ['abab-6-5-chat', 'abab-6-5s-chat', 'abab-5-5-chat'], region: '上海', configured: false },
+            lingyi: { name: '零一万物 (Yi)', icon: '🔵', color: '#3b82f6', models: ['yi-34b-chat', 'yi-vl', 'yi-34b'], region: '北京', configured: false },
+            skywork: { name: '天工AI (Skywork)', icon: '☁️', color: '#0ea5e9', models: ['skywork-mo', 'skywork-13b'], region: '北京', configured: false },
+            doubao: { name: '字节跳动 (Doubao)', icon: '🎵', color: '#f43f5e', models: ['doubao-pro-32k', 'doubao-pro-4k'], region: '北京', configured: false },
+            stepfun: { name: '阶跃星辰 (StepFun)', icon: '⭐', color: '#8b5cf6', models: ['step-1-vision'], region: '上海', configured: false }
+        };
+
+        // State
+        let selectedProvider = 'deepseek';
+        let selectedModel = 'deepseek-chat';
+        let apiKeys = {};
+
+        // Initialize
+        function init() {
+            renderProviders();
+            loadApiKeys();
+            selectProvider('deepseek');
+            setupEventListeners();
+        }
+
+        // Render Providers
+        function renderProviders() {
+            const intlContainer = document.getElementById('intl-providers');
+            const cnContainer = document.getElementById('cn-providers');
+
+            Object.entries(providers).forEach(([id, provider]) => {
+                const div = document.createElement('div');
+                div.className = `provider-item ${id === selectedProvider ? 'active' : ''}`;
+                div.onclick = () => selectProvider(id);
+                div.dataset.provider = id;
+
+                const statusClass = provider.configured ? 'configured' : 'missing';
+                const statusTitle = provider.configured ? 'API key configured' : 'API key missing';
+
+                div.innerHTML = `
+                    <div class="provider-icon" style="background: ${provider.color}20; color: ${provider.color}">
+                        ${provider.icon}
+                    </div>
+                    <span>${provider.name}</span>
+                    <div class="status ${statusClass}" title="${statusTitle}"></div>
+                `;
+
+                if (['deepseek', 'openai', 'anthropic', 'google', 'cohere', 'azure', 'bedrock', 'ollama'].includes(id)) {
+                    intlContainer.appendChild(div);
+                } else {
+                    cnContainer.appendChild(div);
+                }
+            });
+        }
+
+        // Select Provider
+        function selectProvider(id) {
+            selectedProvider = id;
+            const provider = providers[id];
+            selectedModel = provider.models[0];
+
+            // Update UI
+            document.querySelectorAll('.provider-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.provider === id);
+            });
+
+            // Update status
+            const statusDot = document.querySelector('.status-dot');
+            const statusText = document.getElementById('status-text');
+            statusDot.className = `status-dot ${provider.configured ? 'configured' : 'missing'}`;
+            statusText.textContent = provider.configured ? `${provider.name} configured` : `Enter API key for ${provider.name}`;
+
+            // Update API key input
+            document.getElementById('api-key-input').value = apiKeys[id] || '';
+
+            // Update model info
+            document.getElementById('selected-model').textContent = selectedModel;
+            document.getElementById('stat-provider').textContent = provider.name;
+            document.getElementById('stat-context').textContent = id === 'moonshot' ? '128K' : '64K';
+
+            // Enable/disable send button
+            document.getElementById('send-btn').disabled = !provider.configured;
+        }
+
+        // Load API Keys from localStorage
+        function loadApiKeys() {
+            const stored = localStorage.getItem('modelhub_api_keys');
+            if (stored) {
+                apiKeys = JSON.parse(stored);
+                Object.entries(apiKeys).forEach(([id, key]) => {
+                    if (providers[id]) {
+                        providers[id].configured = !!key;
+                    }
+                });
+            }
+        }
+
+        // Save API Key
+        function saveApiKey() {
+            const key = document.getElementById('api-key-input').value.trim();
+            apiKeys[selectedProvider] = key;
+            providers[selectedProvider].configured = !!key;
+
+            localStorage.setItem('modelhub_api_keys', JSON.stringify(apiKeys));
+
+            // Update status
+            const statusDot = document.querySelector('.status-dot');
+            statusDot.className = `status-dot ${key ? 'configured' : 'missing'}`;
+            document.getElementById('status-text').textContent = key ? `${providers[selectedProvider].name} configured` : 'API key missing';
+
+            // Update send button
+            document.getElementById('send-btn').disabled = !key;
+
+            // Refresh provider list
+            document.getElementById('intl-providers').innerHTML = '';
+            document.getElementById('cn-providers').innerHTML = '';
+            renderProviders();
+
+            showToast(key ? 'API key saved!' : 'API key cleared', 'success');
+        }
+
+        // Export Keys
+        function exportKeys() {
+            const data = JSON.stringify(apiKeys, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'modelhub-keys.json';
+            a.click();
+            showToast('Keys exported!', 'success');
+        }
+
+        // Import Keys
+        function importKeys() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        apiKeys = { ...apiKeys, ...imported };
+                        localStorage.setItem('modelhub_api_keys', JSON.stringify(apiKeys));
+
+                        Object.entries(imported).forEach(([id, key]) => {
+                            if (providers[id]) {
+                                providers[id].configured = !!key;
+                            }
+                        });
+
+                        document.getElementById('intl-providers').innerHTML = '';
+                        document.getElementById('cn-providers').innerHTML = '';
+                        renderProviders();
+                        selectProvider(selectedProvider);
+
+                        showToast('Keys imported!', 'success');
+                    } catch (err) {
+                        showToast('Invalid JSON file', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            const input = document.getElementById('chat-input');
+            const sendBtn = document.getElementById('send-btn');
+
+            input.addEventListener('input', (e) => {
+                e.target.style.height = 'auto';
+                e.target.style.height = Math.min(e.target.scrollHeight, 150) + 'px';
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            sendBtn.onclick = sendMessage;
+        }
+
+        // Send Message
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message || !providers[selectedProvider].configured) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Show typing indicator
+            const typingId = showTypingIndicator();
+
+            // Simulate API call (for demo purposes)
+            await simulateResponse(message, typingId);
+        }
+
+        // Add Message to Chat
+        function addMessage(content, role) {
+            const container = document.getElementById('chat-container');
+            const div = document.createElement('div');
+            div.className = `chat-message ${role}`;
+
+            div.innerHTML = `
+                <div class="message-avatar">${role === 'assistant' ? '🤖' : '👤'}</div>
+                <div>
+                    <div class="message-content">${content}</div>
+                    <div class="message-meta">
+                        <span>${providers[selectedProvider]?.name || 'ModelHub'}</span>
+                        <span>${new Date().toLocaleTimeString()}</span>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Show Typing Indicator
+        function showTypingIndicator() {
+            const container = document.getElementById('chat-container');
+            const div = document.createElement('div');
+            div.className = 'chat-message assistant';
+            div.id = 'typing-indicator';
+            div.innerHTML = `
+                <div class="message-avatar">🤖</div>
+                <div class="typing-indicator">
+                    <span></span><span></span><span></span>
+                </div>
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return div;
+        }
+
+        // Simulate Response (Demo Mode)
+        async function simulateResponse(message, typingElement) {
+            await new Promise(resolve => setTimeout(resolve, 1500 + Math.random() * 1500));
+
+            const responses = [
+                `这是一个模拟响应，来自 **${providers[selectedProvider].name}** 模型。\n\n您输入的消息是："${message}"\n\n在实际使用中，这里会显示来自真实AI API的响应。配置API密钥后，ModelHub将连接到${providers[selectedProvider].name}的服务器并返回真实结果。`,
+                `我理解您的请求。让我分析一下：\n\n"${message}"\n\n**注意**: 当前处于演示模式。要获得真实响应，请在右侧面板配置${providers[selectedProvider].name}的API密钥。\n\nModelHub支持19+个AI提供商，您可以轻松切换比较不同模型的表现。`,
+                `收到！这是来自 **${providers[selectedProvider].name}** 的模拟回复。\n\n在实际使用中，ModelHub会：\n1. 加密传输您的API密钥\n2. 调用对应提供商的API\n3. 返回结构化的响应\n\n配置完成后，您可以体验完整功能！`
+            ];
+
+            const response = responses[Math.floor(Math.random() * responses.length)];
+
+            // Remove typing indicator
+            typingElement.remove();
+
+            // Add assistant message
+            addMessage(response, 'assistant');
+
+            // Update evaluation bars
+            updateEvaluation();
+        }
+
+        // Update Evaluation Bars
+        function updateEvaluation() {
+            document.getElementById('quality-bar').style.width = (70 + Math.random() * 25) + '%';
+            document.getElementById('speed-bar').style.width = (60 + Math.random() * 35) + '%';
+            document.getElementById('token-bar').style.width = (30 + Math.random() * 40) + '%';
+        }
+
+        // Update Settings
+        function updateSettings() {
+            showToast('Settings updated!', 'success');
+        }
+
+        // Show Toast
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
