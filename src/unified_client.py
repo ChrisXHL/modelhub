@@ -169,6 +169,57 @@ class UnifiedClient:
             api_key_env="OLLAMA_API_KEY",
             base_url="http://localhost:11434/v1"
         ),
+        # Azure OpenAI
+        "azure-gpt-4o": ModelConfig(
+            name="azure-gpt-4o",
+            provider=Provider.AZURE,
+            model="gpt-4o",
+            api_key_env="AZURE_API_KEY",
+            base_url=""  # Set in config.yaml
+        ),
+        "azure-gpt-4-turbo": ModelConfig(
+            name="azure-gpt-4-turbo",
+            provider=Provider.AZURE,
+            model="gpt-4-turbo-preview",
+            api_key_env="AZURE_API_KEY",
+            base_url=""  # Set in config.yaml
+        ),
+        "azure-claude-35": ModelConfig(
+            name="azure-claude-35",
+            provider=Provider.AZURE,
+            model="claude-3-5-sonnet-20241022",
+            api_key_env="AZURE_API_KEY",
+            base_url=""  # Set in config.yaml
+        ),
+        # AWS Bedrock (uses IAM credentials, no API key needed)
+        "bedrock-claude-35": ModelConfig(
+            name="bedrock-claude-35",
+            provider=Provider.BEDROCK,
+            model="anthropic.claude-3-5-sonnet-20241022-v1:0",
+            api_key_env="AWS_ACCESS_KEY_ID",  # Uses AWS credentials
+            base_url=""  # Automatically set by boto3
+        ),
+        "bedrock-claude-3-opus": ModelConfig(
+            name="bedrock-claude-3-opus",
+            provider=Provider.BEDROCK,
+            model="anthropic.claude-3-opus-20240229-v1:0",
+            api_key_env="AWS_ACCESS_KEY_ID",
+            base_url=""
+        ),
+        "bedrock-llama3-70b": ModelConfig(
+            name="bedrock-llama3-70b",
+            provider=Provider.BEDROCK,
+            model="meta.llama3-70b-instruct-v1:0",
+            api_key_env="AWS_ACCESS_KEY_ID",
+            base_url=""
+        ),
+        "bedrock-titan": ModelConfig(
+            name="bedrock-titan",
+            provider=Provider.BEDROCK,
+            model="amazon.titan-text-premier-v1:0",
+            api_key_env="AWS_ACCESS_KEY_ID",
+            base_url=""
+        ),
     }
     
     def __init__(self, config_path: str = "config.yaml"):
